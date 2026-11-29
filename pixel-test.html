@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- TikTok Pixel Code Start -->
+<script>
+!function (w, d, t) {
+  w.TiktokAnalyticsObject=t;var ttq=w[t]=w[t]||[];ttq.methods=["page","track","identify","instances","debug","on","off","once","ready","alias","group","enableCookie","disableCookie","holdConsent","revokeConsent","grantConsent"],ttq.setAndDefer=function(t,e){t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}};for(var i=0;i<ttq.methods.length;i++)ttq.setAndDefer(ttq,ttq.methods[i]);ttq.instance=function(t){for(var e=ttq._i[t]=[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]);return e},ttq.load=function(e,n){var r="https://analytics.tiktok.com/i18n/pixel/events.js",o=n&&n.partner;ttq._i=ttq._i||{},ttq._i[e]=[],ttq._i[e]._u=r,ttq._t=ttq._t||{},ttq._t[e]=+new Date,ttq._o=ttq._o||{},ttq._o[e]=n||{};n=document.createElement("script");n.type="text/javascript",n.async=!0,n.src=r+"?sdkid="+e+"&lib="+t;e=document.getElementsByTagName("script")[0];e.parentNode.insertBefore(n,e)};
+  ttq.load('DC517V3C77UFT0UGHS9G');
+  ttq.page();
+}(window, document, 'ttq');
+</script>
+<!-- TikTok Pixel Code End -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>TikTok Pixel Test — Jason FX Academy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Roboto', Arial, sans-serif; background: #0b1220; color: #eef2f7; min-height: 100vh; padding: 24px 16px 48px; }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+  h1 span { color: #d9a441; }
+  p.sub { color: #9fb0c3; font-size: 14px; line-height: 1.55; margin-bottom: 20px; }
+  .card { background: #131e33; border: 1px solid #22314f; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+  .card h2 { font-size: 15px; font-weight: 700; margin-bottom: 12px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid #1d2c47; font-size: 14px; }
+  .row:last-child { border-bottom: 0; }
+  .row .k { color: #c6d2e2; }
+  .badge { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+  .badge.ok { background: #14532d; color: #86efac; }
+  .badge.bad { background: #7f1d1d; color: #fca5a5; }
+  .badge.wait { background: #3b2f0b; color: #fcd34d; }
+  .btn { display: block; width: 100%; padding: 14px; border: 0; border-radius: 12px; font-family: inherit; font-size: 15px; font-weight: 700; cursor: pointer; margin-bottom: 10px; text-align: center; text-decoration: none; }
+  .btn.gold { background: linear-gradient(135deg, #d9a441, #b8862e); color: #101828; }
+  .btn.ghost { background: #1a2740; color: #eef2f7; border: 1px solid #2a3a5c; }
+  .btn:active { transform: scale(.98); }
+  .log { background: #0a0f1c; border: 1px solid #1d2c47; border-radius: 10px; padding: 12px 14px; font-size: 13px; line-height: 1.7; min-height: 76px; color: #9fb0c3; }
+  .log b { color: #eef2f7; }
+  .log .t { color: #5f738f; }
+  .note { font-size: 13px; line-height: 1.6; color: #9fb0c3; }
+  .note b { color: #e8edf5; }
+  .foot { text-align: center; margin-top: 22px; font-size: 12px; color: #5f738f; }
+  .foot a { color: #d9a441; text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>TikTok Pixel <span>Test Page</span></h1>
+  <p class="sub">This page checks the pixel on jasonfxacademy.com and lets you fire a test event. It is not linked from the site — only people with this address can open it.</p>
+
+  <div class="card">
+    <h2>Pixel status</h2>
+    <div class="row"><span class="k">Pixel ID</span><span>DC517V3C77UFT0UGHS9G</span></div>
+    <div class="row"><span class="k">Base code loaded (ttq)</span><span class="badge wait" id="s-ttq">Checking…</span></div>
+    <div class="row"><span class="k">Pixel script (events.js)</span><span class="badge wait" id="s-js">Checking…</span></div>
+    <div class="row"><span class="k">PageView fired on load</span><span class="badge wait" id="s-pv">Checking…</span></div>
+  </div>
+
+  <div class="card">
+    <h2>Fire a test event</h2>
+    <button class="btn gold" id="btn-vc" type="button">Fire ViewContent</button>
+    <a class="btn ghost" href="/#join">Test a real enrolment (CompleteRegistration)</a>
+    <p class="note">ViewContent is safe to fire here — it only records a page view. <b>CompleteRegistration is not a button on this page on purpose:</b> firing it by hand would send TikTok a fake registration. Test it the real way, by filling the form on the homepage and landing on the thank-you page.</p>
+  </div>
+
+  <div class="card">
+    <h2>Event log</h2>
+    <div class="log" id="log"><span class="t">Waiting for the pixel…</span></div>
+  </div>
+
+  <div class="card">
+    <h2>How to watch the events arrive</h2>
+    <p class="note">1. Install the <b>TikTok Pixel Helper</b> Chrome extension, then open this page — it shows the pixel and every event that fires.<br><br>2. In TikTok, open <b>Events Manager &rarr; Test events</b>, enter <b>https://jasonfxacademy.com</b> (no space after //), and browse — events appear live as they happen.<br><br>3. After a real enrolment, check Events Manager — ViewContent and CompleteRegistration should both be there, and the funnel warning should clear.</p>
+  </div>
+
+  <p class="foot"><a href="/">Back to Jason FX Academy</a></p>
+</div>
+
+<script>
+(function () {
+  var logEl = document.getElementById('log');
+  function stamp() { return new Date().toLocaleTimeString(); }
+  function log(msg) {
+    var first = logEl.querySelector('.t');
+    if (first && logEl.children.length === 1) logEl.innerHTML = '';
+    var div = document.createElement('div');
+    div.innerHTML = '<span class="t">' + stamp() + '</span> — ' + msg;
+    logEl.appendChild(div);
+  }
+  function setBadge(id, ok, text) {
+    var el = document.getElementById(id);
+    el.className = 'badge ' + (ok ? 'ok' : 'bad');
+    el.textContent = text;
+  }
+
+  // Base code runs first (PageView fires automatically on load).
+  var checks = 0;
+  var timer = setInterval(function () {
+    checks++;
+    var hasTtq = typeof window.ttq !== 'undefined';
+    var scriptTag = !!document.querySelector('script[src*="analytics.tiktok.com"]');
+    if (hasTtq) setBadge('s-ttq', true, 'Loaded');
+    if (scriptTag) setBadge('s-js', true, 'Loaded');
+    if (hasTtq && scriptTag) {
+      setBadge('s-pv', true, 'Fired');
+      log('<b>PageView</b> fired automatically on page load.');
+      clearInterval(timer);
+    } else if (checks >= 10) {
+      if (!hasTtq) setBadge('s-ttq', false, 'Not found');
+      if (!scriptTag) setBadge('s-js', false, 'Not found');
+      setBadge('s-pv', false, 'Not fired');
+      log('Pixel did not load. Check your connection or ad blocker, then reload.');
+      clearInterval(timer);
+    }
+  }, 500);
+
+  document.getElementById('btn-vc').addEventListener('click', function () {
+    if (typeof window.ttq === 'undefined') {
+      log('Cannot fire ViewContent — pixel is not loaded yet.');
+      return;
+    }
+    ttq.track('ViewContent', {
+      contents: [{
+        content_id: 'jason-fx-academy-mentorship',
+        content_type: 'product',
+        content_name: 'Jason FX Academy Mentorship'
+      }]
+    });
+    log('<b>ViewContent</b> fired (mentorship page viewed). Check the Pixel Helper or TikTok Test Events to see it arrive.');
+  });
+})();
+</script>
+</body>
+</html>
