@@ -17,6 +17,16 @@ var e=ttq._i[t]=[],n=0;n<ttq.methods.length;n++)ttq.setAndDefer(e,ttq.methods[n]
 
   ttq.load('DC517V3C77UFT0UGHS9G');
   ttq.page();
+  // Top-of-funnel event TikTok requires for this pixel's business vertical:
+  // the mentorship page was viewed. Fires once per page load, with the same
+  // content details as the CompleteRegistration event on the thank-you page.
+  ttq.track('ViewContent', {
+    contents: [{
+      content_id: 'jason-fx-academy-mentorship',
+      content_type: 'product',
+      content_name: 'Jason FX Academy Mentorship'
+    }]
+  });
 }(window, document, 'ttq');
 </script>
 <!-- TikTok Pixel Code End -->
