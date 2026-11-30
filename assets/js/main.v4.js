@@ -83,6 +83,22 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!form) return;
   const errorBox = document.getElementById('formError');
   const submitBtn = document.getElementById('submitBtn');
+  // TikTok funnel, Consideration stage: the enrol button was clicked.
+  // A separate click listener (not the submit handler) so pressing Enter
+  // inside a field does not count as a button click.
+  if (submitBtn) {
+    submitBtn.addEventListener('click', () => {
+      if (window.ttq) {
+        ttq.track('ClickButton', {
+          contents: [{
+            content_id: 'jason-fx-academy-mentorship',
+            content_type: 'product',
+            content_name: 'Jason FX Academy Mentorship'
+          }]
+        });
+      }
+    });
+  }
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     errorBox.style.display = 'none';
@@ -115,6 +131,21 @@ document.addEventListener('DOMContentLoaded', () => {
       clearTimeout(timer);
       const out = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(out.message || out.error || 'The form could not be sent.');
+      // TikTok funnel, Conversion stage: the enrolment form was sent
+      // successfully. Fires only on a successful lead, never on a failed
+      // submit — CompleteRegistration then fires on the thank-you page.
+      if (window.ttq) {
+        ttq.track('SubmitForm', {
+          contents: [{
+            content_id: 'jason-fx-academy-mentorship',
+            content_type: 'product',
+            content_name: 'Jason FX Academy Mentorship'
+          }]
+        });
+      }
+      // Brief pause so the SubmitForm event leaves the browser before the
+      // redirect to the thank-you page.
+      await new Promise((resolve) => setTimeout(resolve, 400));
       window.location.href = '/thank-you.html';
     } catch (err) {
       clearTimeout(timer);
@@ -122,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
         (err.name === 'AbortError' ? 'The connection timed out. Please try again.' : (err.message || 'Please try again in a moment.'));
       errorBox.style.display = 'block';
       submitBtn.disabled = false;
-      submitBtn.innerHTML = '<i class="bi bi-send"></i> Reserve my spot';
+      submitBtn.innerHTML = '<i class="bi bi-send"></i> Enrol free';
     }
   });
 });
