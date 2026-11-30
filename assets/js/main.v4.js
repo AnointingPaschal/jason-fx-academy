@@ -144,9 +144,12 @@ document.addEventListener('DOMContentLoaded', () => {
         });
       }
       // Brief pause so the SubmitForm event leaves the browser before the
-      // redirect to the thank-you page.
-      await new Promise((resolve) => setTimeout(resolve, 400));
-      window.location.href = '/thank-you.html';
+      // redirect to the thank-you page. 1s, not 400ms: on a slow connection
+      // the event beacon needs the extra time.
+      await new Promise((resolve) => setTimeout(resolve, 1000));
+      // Carry the query string (e.g. TikTok's tt_test_id) to the thank-you
+      // page, so CompleteRegistration fires in the same test session.
+      window.location.href = '/thank-you.html' + window.location.search;
     } catch (err) {
       clearTimeout(timer);
       errorBox.innerHTML = '<strong>Your details were not sent yet.</strong><br>' +
